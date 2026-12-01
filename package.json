@@ -51,9 +51,9 @@
   "devDependencies": {
     "@anthropic-ai/sdk": "1.12.0",
     "@clanker-stuff/oxlint-config": "0.5.1",
-    "@earendil-works/pi-ai": "1.6.0",
-    "@earendil-works/pi-coding-agent": "1.6.0",
-    "@earendil-works/pi-tui": "1.6.0",
+    "@earendil-works/pi-ai": "1.7.0",
+    "@earendil-works/pi-coding-agent": "1.7.0",
+    "@earendil-works/pi-tui": "1.7.0",
     "@effect/tsgo": "0.73.2",
     "@types/node": "26.6.6",
     "typebox": "1.4.7",
