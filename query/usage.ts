@@ -69,15 +69,21 @@ const overwriteCarriedCounters = (usage: Usage, frame: SdkUsage): void => {
  *  request. A message can span several: a stalled stream and its non-streaming retry, or
  *  a call to a tool the query does not serve, which Claude Code answers itself before
  *  asking again. pi reads a message's usage as one request's prompt, for its cache
- *  warmer, cache-miss detection and footer, so an earlier request's tokens and cost are
- *  not counted. */
+ *  warmer, cache-miss detection and footer, so each earlier request's usage goes to
+ *  `superseded` when the next one replaces it. */
 export class MessageUsage {
   private request: string | undefined;
 
   private readonly model: Model<Api>;
 
-  constructor(model: Model<Api>) {
+  private readonly superseded: (usage: Usage) => void;
+
+  constructor(
+    model: Model<Api>,
+    superseded: (usage: Usage) => void = () => undefined
+  ) {
     this.model = model;
+    this.superseded = superseded;
   }
 
   /** Applies a frame from request `id`, by default the request the last frame came
@@ -86,6 +92,10 @@ export class MessageUsage {
    *  what an earlier one of the same request set. */
   record(target: Usage, frame: SdkUsage, id = this.request): void {
     if (id !== this.request) {
+      if (this.request !== undefined) {
+        this.superseded(structuredClone(target));
+      }
+
       resetUsage(target);
       this.request = id;
     }
