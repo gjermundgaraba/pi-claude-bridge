@@ -670,6 +670,7 @@ export const createExtensionHost = (
 
   const actions: ExtensionActions = {
     appendEntry,
+    appendUsage: notImplemented("appendUsage"),
     getActiveTools: () => [...activeTools],
     getAllTools: () => [...allToolInfos],
     getSettings: () => ({}),

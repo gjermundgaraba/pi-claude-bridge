@@ -159,7 +159,7 @@ describe("the registered context window", () => {
     expect(find(models, "claude-opus-5").contextWindow).toBe(1_000_000);
     expect(find(models, "claude-opus-4-7").contextWindow).toBe(1_000_000);
     expect(find(models, "claude-fable-5-1").contextWindow).toBe(1_000_000);
-    expect(find(models, "claude-sonnet-4-5").contextWindow).toBe(200_000);
+    expect(find(models, "claude-haiku-4-5").contextWindow).toBe(200_000);
   });
 
   it("overrides the window pi-ai declares for unmeasured models", () => {
