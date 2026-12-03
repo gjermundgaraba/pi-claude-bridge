@@ -32,6 +32,7 @@ import type {
   TerminalInputHandler,
   ToolInfo,
   TurnEndEvent,
+  UsageRecord,
 } from "@earendil-works/pi-coding-agent";
 import {
   buildSessionProjection,
@@ -271,6 +272,7 @@ export const createExtensionHost = (
   const registeredProviderConfigs = new Map<string, ProviderConfig>();
   const entries = [...(options.entries ?? [])];
   const appendedEntries: SessionEntry[] = [];
+  const appendedUsage: UsageRecord[] = [];
 
   const sentUserMessages: Array<{
     content: Parameters<ExtensionAPI["sendUserMessage"]>[0];
@@ -670,7 +672,9 @@ export const createExtensionHost = (
 
   const actions: ExtensionActions = {
     appendEntry,
-    appendUsage: notImplemented("appendUsage"),
+    appendUsage(record) {
+      appendedUsage.push(record);
+    },
     getActiveTools: () => [...activeTools],
     getAllTools: () => [...allToolInfos],
     getSettings: () => ({}),
@@ -982,6 +986,9 @@ export const createExtensionHost = (
     getActiveTools: actions.getActiveTools,
     getAppendedEntries() {
       return [...appendedEntries];
+    },
+    getAppendedUsage() {
+      return [...appendedUsage];
     },
     getAutocompleteProvider(base: AutocompleteProvider) {
       let current = base;

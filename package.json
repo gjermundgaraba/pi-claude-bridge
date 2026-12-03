@@ -1,6 +1,6 @@
 {
   "name": "@gjermundgaraba/pi-claude-bridge",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Uses Claude Code with your Claude subscription as a Pi model provider.",
   "keywords": [
     "pi-package"

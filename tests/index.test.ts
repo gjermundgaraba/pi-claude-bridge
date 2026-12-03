@@ -1,6 +1,13 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { createClaudeBridge } from "../index.js";
+import {
+  assistantMessage,
+  init,
+  messageStart,
+  successResult,
+  textBlock,
+} from "./fixtures/sdk.js";
 import { fakeQueryFunction, testModel, transcript } from "./helpers.js";
 import type { FakeQuery } from "./helpers.js";
 import { createExtensionHost } from "./support/extension-host.js";
@@ -75,6 +82,43 @@ describe("createClaudeBridge", () => {
 
       expect(own.closed).toBe(true);
       expect(other.closed).toBe(false);
+    });
+  });
+
+  it("counts a request a later one in the same message replaced, for its own session only", async () => {
+    const { host, ask } = await loaded();
+
+    await host.emitSessionStart(host.createContext());
+
+    for (const [sessionId, stalledInput] of [
+      ["other-session", 99],
+      [SESSION_ID, 10],
+    ] as const) {
+      const query = await ask(sessionId);
+
+      for (const message of [
+        init("cc-1"),
+        messageStart("msg_stalled", { input_tokens: stalledInput }),
+        assistantMessage("msg_retry", [textBlock("hi")], undefined, {
+          input_tokens: 12,
+        }),
+        successResult("hi"),
+      ]) {
+        query.push(message);
+      }
+
+      query.end();
+    }
+
+    await vi.waitFor(() => {
+      expect(host.getAppendedUsage()).toMatchObject([
+        {
+          kind: "claude-code",
+          provider: "claude-bridge",
+          model: testModel().id,
+          usage: { input: 10 },
+        },
+      ]);
     });
   });
 });

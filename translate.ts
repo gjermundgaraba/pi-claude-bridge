@@ -12,6 +12,7 @@ import type {
   ProviderResponse,
   SimpleStreamOptions,
   ToolCall,
+  Usage,
 } from "@earendil-works/pi-ai";
 
 import { toJsonObject } from "./json.js";
@@ -51,6 +52,7 @@ interface TurnOptions {
   requireText?: boolean;
   onProviderStreamEvent?: SimpleStreamOptions["onProviderStreamEvent"];
   onResponse?: SimpleStreamOptions["onResponse"];
+  superseded?: (usage: Usage) => void;
 }
 
 export class Turn {
@@ -84,7 +86,7 @@ export class Turn {
     this.stream = stream;
     this.served = served;
     this.options = options;
-    this.usage = new MessageUsage(model);
+    this.usage = new MessageUsage(model, options.superseded);
     this.output = {
       role: "assistant",
       content: [],

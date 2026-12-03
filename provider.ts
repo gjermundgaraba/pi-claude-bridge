@@ -16,6 +16,7 @@ import type {
   ProviderStreams,
   SimpleStreamOptions,
   TranscriptContext,
+  Usage,
 } from "@earendil-works/pi-ai";
 import type {
   ExtensionContext,
@@ -56,6 +57,11 @@ export interface ProviderDeps {
   sessions: Sessions;
   /** Pi's registered tools, whose prompt guidelines extend their MCP descriptions. */
   piTools: () => readonly ToolInfo[];
+  superseded?: (
+    piSessionId: string | undefined,
+    model: Model<Api>,
+    usage: Usage
+  ) => void;
 }
 
 interface Request {
@@ -386,6 +392,9 @@ export const streamClaudeCode = (
       ...turnOptions,
       onProviderStreamEvent: options?.onProviderStreamEvent,
       onResponse: options?.onResponse,
+      superseded: (usage) => {
+        deps.superseded?.(options?.sessionId, model, usage);
+      },
     });
 
     return turn;

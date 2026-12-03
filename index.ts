@@ -23,6 +23,16 @@ export const createClaudeBridge =
     const provider = bridgeProvider({
       sessions,
       piTools: () => pi.getAllTools(),
+      superseded: (piSessionId, model, usage) => {
+        if (piSessionId !== undefined && piSessionId === boundSession) {
+          pi.appendUsage({
+            kind: "claude-code",
+            provider: model.provider,
+            model: model.id,
+            usage,
+          });
+        }
+      },
     });
 
     const notice = catalogNotice(provider);
