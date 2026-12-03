@@ -57,7 +57,7 @@ export interface ProviderDeps {
   sessions: Sessions;
   /** Pi's registered tools, whose prompt guidelines extend their MCP descriptions. */
   piTools: () => readonly ToolInfo[];
-  superseded: (
+  superseded?: (
     piSessionId: string | undefined,
     model: Model<Api>,
     usage: Usage
@@ -393,7 +393,7 @@ export const streamClaudeCode = (
       onProviderStreamEvent: options?.onProviderStreamEvent,
       onResponse: options?.onResponse,
       superseded: (usage) => {
-        deps.superseded(options?.sessionId, model, usage);
+        deps.superseded?.(options?.sessionId, model, usage);
       },
     });
 
@@ -442,11 +442,7 @@ export const hostTurns = (runQuery: QueryFunction): ProviderStreams => {
     }
   });
 
-  return claudeCodeStreams({
-    sessions,
-    piTools: () => [],
-    superseded: () => undefined,
-  });
+  return claudeCodeStreams({ sessions, piTools: () => [] });
 };
 
 /** The warning each session gets when pi-ai's Anthropic catalog left the provider no models

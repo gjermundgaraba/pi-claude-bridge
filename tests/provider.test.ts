@@ -108,7 +108,7 @@ const bridge = (recorded?: SessionRecord) => {
   });
   sessions.start(SESSION, cwd, undefined, recorded);
 
-  const deps = { sessions, piTools: () => [], superseded: () => undefined };
+  const deps = { sessions, piTools: () => [] };
 
   const call = (
     messages: Message[],
@@ -217,7 +217,6 @@ describe("the empty-catalog notice", () => {
     const provider = bridgeProvider({
       sessions: new Sessions(fakeQueryFunction().run, () => undefined),
       piTools: () => [],
-      superseded: () => undefined,
     });
 
     expect(catalogNotice(provider)).toBeUndefined();
