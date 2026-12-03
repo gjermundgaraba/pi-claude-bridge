@@ -57,7 +57,6 @@ export interface ProviderDeps {
   sessions: Sessions;
   /** Pi's registered tools, whose prompt guidelines extend their MCP descriptions. */
   piTools: () => readonly ToolInfo[];
-  /** Counts the usage of a Claude Code request a later one in the same message replaced. */
   superseded: (
     piSessionId: string | undefined,
     model: Model<Api>,

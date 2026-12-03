@@ -65,12 +65,8 @@ const overwriteCarriedCounters = (usage: Usage, frame: SdkUsage): void => {
     usage.input + usage.output + usage.cacheRead + usage.cacheWrite;
 };
 
-/** The usage of one pi assistant message, which reports its last Claude Code API
- *  request. A message can span several: a stalled stream and its non-streaming retry, or
- *  a call to a tool the query does not serve, which Claude Code answers itself before
- *  asking again. pi reads a message's usage as one request's prompt, for its cache
- *  warmer, cache-miss detection and footer, so each earlier request's usage goes to
- *  `superseded` when the next one replaces it. */
+/** Pi treats assistant-message usage as one request when estimating prompt size
+ *  for cache warming and cache-miss detection and computing the footer's hit rate. */
 export class MessageUsage {
   private request: string | undefined;
 
